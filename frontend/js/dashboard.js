@@ -59,7 +59,7 @@ function addReport(r, fit) {
 
 async function loadInitial() {
   try {
-    const res = await fetch("http://127.0.0.1:8000/reports");
+    const res = await fetch("https://roadwatch-backend-faaf.onrender.com/reports");
     if (!res.ok) throw new Error("HTTP " + res.status);
     (await res.json()).forEach(r => addReport(r, false));
     const pts = [...markers.values()].map(m => m.getLatLng());
@@ -72,7 +72,7 @@ async function loadInitial() {
 
 function connectWS() {
   const status = document.getElementById("conn");
-  const ws = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws");
+  const ws = new WebSocket("wss://roadwatch-backend-faaf.onrender.com/ws");
   ws.onopen = () => { status.className = "ok"; status.textContent = "● Live"; };
   ws.onmessage = e => { const m = JSON.parse(e.data); if (m.type === "new_report") addReport(m.report, true); };
   ws.onclose = () => { status.className = "warn"; status.textContent = "Disconnected – reconnecting…"; setTimeout(connectWS, 2000); };
