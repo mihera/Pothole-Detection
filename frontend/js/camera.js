@@ -110,7 +110,7 @@ async function maybeReport(dets) {
     const blob = await frameBlob(1280, 0.9);           // higher-quality frame for the saved photo
     const fd = new FormData(); fd.append("file", blob, "frame.jpg");
     if (pos) { fd.append("latitude", pos.latitude); fd.append("longitude", pos.longitude); }
-    const res = await fetch("http://127.0.0.1:8000/report", { method: "POST", body: fd });
+    const res = await fetch("https://roadwatch-backend-faaf.onrender.com/report", { method: "POST", body: fd });
     if (!res.ok) throw new Error((await res.json().catch(() => ({}))).detail || "HTTP " + res.status);
     const j = await res.json();
     j.reports.forEach(r => { sent++; log(`REPORT #${r.id}: ${r.class_name}, ${r.severity}, ${(r.confidence * 100).toFixed(0)}%${pos ? "" : " (no GPS)"}`, "ok"); });
@@ -127,7 +127,7 @@ async function loop() {
     try {
       const blob = await frameBlob(SEND_WIDTH, 0.6);
       const fd = new FormData(); fd.append("file", blob, "f.jpg"); fd.append("conf", $("conf").value);
-      const res = await fetch("http://127.0.0.1:8000/predict", { method: "POST", body: fd });
+      const res = await fetch("https://roadwatch-backend-faaf.onrender.com/predict", { method: "POST", body: fd });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).detail || "HTTP " + res.status);
       const j = await res.json();
       drawDetections(j.detections);
