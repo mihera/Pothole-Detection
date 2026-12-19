@@ -31,7 +31,10 @@ $("go").onclick = async () => {
   $("go").disabled = true; $("status").innerHTML = '<span class="spinner"></span>Detecting…'; showErr("");
   try {
     const fd = new FormData(); fd.append("file", file); fd.append("annotated", "true");
-    const res = await fetch("http://127.0.0.1:8000/predict", { method: "POST", body: fd });
+    const res = await fetch("https://roadwatch-backend-faaf.onrender.com/predict", {
+    method: "POST",
+    body: fd
+});
     if (!res.ok) throw new Error((await res.json().catch(() => ({}))).detail || "Server error " + res.status);
     const j = await res.json();
     $("results").style.display = "block";
