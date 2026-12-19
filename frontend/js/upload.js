@@ -37,6 +37,31 @@ $("go").onclick = async () => {
 });
     if (!res.ok) throw new Error((await res.json().catch(() => ({}))).detail || "Server error " + res.status);
     const j = await res.json();
+    // Save detection as a report
+let saveMessage = "";
+
+try {
+  const reportFd = new FormData();
+  reportFd.append("file", file);
+
+  const reportRes = await fetch(
+    "https://roadwatch-backend-faaf.onrender.com/report",
+    {
+      method: "POST",
+      body: reportFd
+    }
+  );
+
+  if (!reportRes.ok) throw new Error("Report saving failed");
+
+  const reportData = await reportRes.json();
+  saveMessage = reportData.status === "created"
+    ? " Report saved successfully!"
+    : " Report status: " + reportData.status;
+
+} catch (err) {
+  saveMessage = " Detection worked, but saving failed.";
+}
     $("results").style.display = "block";
     $("annot").src = j.annotated_image;
     drawMasks(j.detections, j.image_width, j.image_height);
@@ -45,7 +70,7 @@ $("go").onclick = async () => {
     $("table").innerHTML = j.detections.length ? `<table class="t"><tr><th>Class</th><th>Confidence</th><th>Severity</th><th>Mask area</th></tr>` +
       j.detections.map(d => `<tr><td>${esc(d.class)}</td><td>${(d.confidence * 100).toFixed(1)}%</td><td><span class="badge ${d.severity}">${esc(d.severity)}</span></td><td>${d.area_percent.toFixed(2)}%</td></tr>`).join("") + "</table>"
       : '<div class="empty">No potholes or cracks detected in this image.</div>';
-    $("status").textContent = "";
+    $("status").textContent = saveMessage;
   } catch (e) { showErr("Detection failed: " + e.message); $("status").textContent = ""; }
   finally { $("go").disabled = false; }
 };
