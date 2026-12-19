@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Upload – Pothole & Crack Detection</title><link rel="stylesheet" href="/css/style.css"></head><body>
+<nav><span class="brand">🛣️ Road Damage Monitor</span><a href="/" class="A1">Dashboard</a><a href="/camera.html" class="A2">Live Camera</a><a href="/upload.html" class="active">Upload Image</a></nav>
+<main>
+<div class="card">
+ <div id="drop" class="dropzone">Drag & drop a road photo here, or choose a file<br><br><input id="file" type="file" accept="image/*"></div>
+ <div class="row" style="margin-top:12px"><button id="go" disabled>Detect</button><span id="status"></span></div>
+ <div id="error" class="err" style="display:none"></div>
+</div>
+<div id="results" style="display:none;margin-top:14px">
+ <div class="stats" id="counts"></div>
+ <div class="two">
+  <div class="card"><b>Original</b><br><img id="orig" alt="original"></div>
+  <div class="card"><b>Annotated (masks + labels)</b><br><img id="annot" alt="annotated"></div>
+  <div class="card"><b>Segmentation masks only</b><br><canvas id="maskview"></canvas></div>
+  <div class="card"><b>Detections</b><div id="table"></div></div>
+ </div>
+</div>
+</main><script src="/js/upload.js"></script></body></html>

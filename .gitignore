@@ -1,0 +1,11 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+backend/uploads/*
+!backend/uploads/.gitkeep
+*.db
+.ipynb_checkpoints/
+runs/
+# NOTE: models/best.pt is intentionally NOT ignored (needed by the deployed app, < 100 MB)

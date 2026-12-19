@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live Camera – Pothole & Crack Detection</title><link rel="stylesheet" href="/css/style.css"></head><body>
+<nav><span class="brand">🛣️ Road Damage Monitor</span><a href="/" class="A1">Dashboard</a><a href="/camera.html" class="active">Live Camera</a><a href="/upload.html" class="A3">Upload Image</a></nav>
+<main>
+<div id="support" class="err" style="display:none"></div>
+<div class="row">
+ <button id="start">Start camera</button><button id="stop" class="secondary" disabled>Stop</button>
+ <select id="cameras" title="Camera"><option>Rear camera (default)</option></select>
+ <label style="font-size:13px;color:var(--muted)">Min confidence <input id="conf" type="range" min="0.2" max="0.8" step="0.05" value="0.4"> <span id="confv">0.40</span></label>
+</div>
+<div class="videobox"><video id="video" playsinline muted autoplay></video><canvas id="overlay"></canvas></div>
+<div class="hud">
+ <div>FPS (measured)<br><b id="fps">–</b> <small id="fpsnote"></small></div>
+ <div>Round-trip latency<br><b id="lat">–</b></div>
+ <div>Detections in frame<br><b id="det">–</b></div>
+ <div>GPS<br><b id="gps">waiting…</b></div>
+ <div>Reports sent / duplicates<br><b id="rep">0 / 0</b></div>
+</div>
+<div class="card"><b>Report log</b><div id="log" class="log"><div style="color:var(--muted)">Nothing yet.</div></div></div>
+<p style="color:var(--muted);font-size:13px">Safety: walk on the footpath or side of the road and watch traffic. Never use the phone while driving or riding. Reports go only to your own dashboard.</p>
+</main><script src="/js/camera.js"></script></body></html>

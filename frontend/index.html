@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard – Pothole & Crack Detection</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/css/style.css"></head><body>
+<nav><span class="brand">🛣️ Road Damage Monitor</span><a href="/" class="active">Dashboard</a><a href="/camera.html" class="A2">Live Camera</a><a href="/upload.html" class="A3">Upload Image</a></nav>
+<main>
+<div class="stats">
+ <div class="card stat"><div class="n" id="s-total">0</div><div class="l">Total reports</div></div>
+ <div class="card stat"><div class="n" id="s-pothole">0</div><div class="l"><span class="dot" style="background:var(--pothole)"></span>Potholes</div></div>
+ <div class="card stat"><div class="n" id="s-crack">0</div><div class="l"><span class="dot" style="background:var(--crack)"></span>Cracks</div></div>
+ <div class="card stat"><div class="n" id="s-minor">0</div><div class="l"><span class="dot" style="background:var(--minor)"></span>Minor</div></div>
+ <div class="card stat"><div class="n" id="s-moderate">0</div><div class="l"><span class="dot" style="background:var(--moderate)"></span>Moderate</div></div>
+ <div class="card stat"><div class="n" id="s-severe">0</div><div class="l"><span class="dot" style="background:var(--severe)"></span>Severe</div></div>
+</div>
+<div class="row"><span id="conn" class="warn" style="margin:0;padding:6px 10px">Connecting…</span>
+<span style="color:var(--muted);font-size:13px">● circle = pothole &nbsp; ◆ diamond = crack &nbsp; colour = severity</span></div>
+<div class="grid">
+ <div><div id="map"></div></div>
+ <div class="card"><h3 style="margin-top:0">Recent detections</h3><div id="list" class="list"></div></div>
+</div>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/js/dashboard.js"></script></body></html>
