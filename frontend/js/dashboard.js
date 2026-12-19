@@ -1,4 +1,9 @@
 const SEV = { minor: "#f4b400", moderate: "#fb8c00", severe: "#e53935" };
+const API_BASE = "https://roadwatch-backend-faaf.onrender.com";
+
+function imageUrl(path) {
+  return path.startsWith("http") ? path : API_BASE + path;
+}
 const map = L.map("map").setView([20.59, 78.96], 5);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 19, attribution: "&copy; OpenStreetMap contributors" }).addTo(map);
@@ -11,7 +16,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 
 function popupHtml(r) {
   const gps = r.latitude != null ? `${r.latitude.toFixed(6)}, ${r.longitude.toFixed(6)}` : "not available";
-  return `<div class="popup"><a href="${r.image_url}" target="_blank"><img src="${r.image_url}" alt="annotated"></a>
+  return `<div class="popup"><a href="${r.image_url}" target="_blank"><img src="${imageUrl(r.image_url)}" alt="annotated"></a>
   <table><tr><td><b>Type</b></td><td>${esc(r.class_name)}</td></tr>
   <tr><td><b>Severity</b></td><td>${esc(r.severity)} (mask ${r.area_percent.toFixed(2)}% of image)</td></tr>
   <tr><td><b>Confidence</b></td><td>${(r.confidence * 100).toFixed(1)}%</td></tr>
@@ -40,7 +45,7 @@ function renderList() {
   const el = document.getElementById("list");
   const all = [...reports.values()].sort((a, b) => b.id - a.id).slice(0, 25);
   if (!all.length) { el.innerHTML = '<div class="empty">No detections yet.<br>Open the Live Camera page on your phone and walk!</div>'; return; }
-  el.innerHTML = all.map(r => `<div class="item" data-id="${r.id}"><img src="${r.image_url}" alt="">
+  el.innerHTML = all.map(r => `<div class="item" data-id="${r.id}"><img src="${imageUrl(r.image_url)}" alt="">
    <div><b>${esc(r.class_name)}</b> <span class="badge ${r.severity}">${esc(r.severity)}</span><br>
    <small>${new Date(r.created_at).toLocaleTimeString()} · ${(r.confidence * 100).toFixed(0)}%${r.latitude == null ? " · no GPS" : ""}</small></div></div>`).join("");
   el.querySelectorAll(".item").forEach(n => n.onclick = () => {
